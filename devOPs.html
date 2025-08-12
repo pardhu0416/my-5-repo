@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Ticket Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+        select, input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+        }
+        button {
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        .success {
+            background: #d4edda;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid #c3e6cb;
+            border-radius: 5px;
+            color: #155724;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎬 Movie Ticket Booking</h1>
+
+    <div class="container">
+        <label for="movie">Select Movie:</label>
+        <select id="movie" required>
+            <option value="">--Choose a Movie--</option>
+            <option>Avengers: Endgame</option>
+            <option>Spider-Man: No Way Home</option>
+            <option>The Batman</option>
+            <option>Oppenheimer</option>
+        </select>
+
+        <label for="date">Select Date:</label>
+        <input type="date" id="date" required>
+
+        <label for="time">Select Time:</label>
+        <select id="time" required>
+            <option value="">--Choose Time--</option>
+            <option>10:00 AM</option>
+            <option>1:00 PM</option>
+            <option>4:00 PM</option>
+            <option>7:00 PM</option>
+            <option>10:00 PM</option>
+        </select>
+
+        <label for="seats">Number of Seats:</label>
+        <input type="number" id="seats" min="1" max="10" required>
+
+        <button onclick="bookTicket()">Book Ticket</button>
+
+        <div id="confirmation" class="success" style="display:none;">
+            ✅ Ticket booked successfully!
+        </div>
+    </div>
+
+    <script>
+        function bookTicket() {
+            let movie = document.getElementById("movie").value;
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+            let seats = document.getElementById("seats").value;
+
+            if(movie && date && time && seats) {
+                document.getElementById("confirmation").innerHTML =
+                    `✅ Ticket booked for <b>${movie}</b> on <b>${date}</b> at <b>${time}</b> for <b>${seats}</b> seat(s).`;
+                document.getElementById("confirmation").style.display = "block";
+            } else {
+                alert("Please fill in all details!");
+            }
+        }
+    </script>
+</body>
+</html>
